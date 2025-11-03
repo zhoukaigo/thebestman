@@ -1,167 +1,662 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <!-- 必须的 meta 标签 -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-    <!-- Bootstrap 的 CSS 文件 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous">
-    <link rel="icon" 
-      type="image/png" 
-      href="1.png" />
-    <title>THE BEST MAN</title>
-    <meta name="theme-color" content="#563d7c">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>世界最优秀男人大奖｜周凯荣誉殿堂</title>
+    <meta
+      name="description"
+      content="联合国安理会年度评选：周凯荣膺世界最优秀男人称号，连续二十九年蝉联桂冠。"
+    />
+    <link rel="icon" type="image/png" href="1.png" />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              sans: ["Poppins", "system-ui"],
+            },
+            colors: {
+              brand: {
+                50: "#f3f7ff",
+                100: "#dbe7ff",
+                500: "#4c6ef5",
+                600: "#3250e5",
+                700: "#233bcc",
+              },
+            },
+            backgroundImage: {
+              galaxy:
+                "radial-gradient(circle at top right, rgba(76,110,245,0.4), transparent 45%), radial-gradient(circle at bottom left, rgba(255,167,69,0.4), transparent 35%)",
+            },
+          },
+        },
+      };
+    </script>
     <style>
-      body{
-        /* background-color:#333333; */
-        margin-left: 15px;
-        margin-right: 15px;
+      body {
+        font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background-color: #050714;
       }
-      h1{
-        font-size: 24px;
-        line-height: 40px;
-        margin: 5px auto 15px auto;
-        display: block;
-        margin-block-start: 0.67em;
-        margin-block-end: 0.67em;
-        margin-inline-start: 0px;
-        margin-inline-end: 0px;
+      .award-glow {
+        box-shadow: 0 0 80px rgba(76, 110, 245, 0.3);
       }
-      div.container{
-        width: 50%;
+      .certificate-slide {
+        transition: transform 0.6s ease, opacity 0.6s ease;
       }
-      img#main{
-        margin-left: auto;
-        margin-right: auto;
-        margin-top: 10px;
-        margin-bottom: 10px;
-        display: block;
-        max-width: 100%;
-      }
-      ul.list-unstyled{
-        margin-top: 1.5rem;
-        margin-bottom: 1rem;
-        /* padding-left: 5px; */
-        /* border-left: 3px solid grey; */
-      }
-      @media screen and (max-width:600px) {
-        div.container{
-          width: 100%;
-          /* margin-left: 5px;
-          margin-right: 5px; */
-          padding: 5px;
-        }
-      }
-      .qrcode_button {
-        background: none;
-        margin: 0px;
-        padding: 0px;
-        border-style: none none dashed none;
-        cursor: pointer;
-      }
-      .qrcode {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 1);
-        z-index: 9999;
-        display: none;
-      }
-      .qrcode img {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        text-align: center;
-        width: 480px;
-        height: auto;
-        margin: auto;
-        z-index: 1;
-        display: block;
-      }
-      @media screen and (max-width:480px) {
-        .qrcode img{          
-          width: 100%;
-        }
+      .certificate-slide[data-active="false"] {
+        transform: scale(0.92);
+        opacity: 0;
+        pointer-events: none;
       }
     </style>
-    <script src="http://code.jquery.com/jquery-3.2.1.js" integrity="sha256-DZAnKJ/6XZ9si04Hgrsxu/8s717jcIzLy3oi35EouyE=" crossorigin="anonymous"></script>
   </head>
-  <body>
-    <div class="container">
-      <h1 class="text-center">世界最优秀男人奖揭晓！</h1>
-      <img src="certificate2022.png" id="main" alt="最优秀男人为人民服务！">
-      <p>北京时间4月1日下午6时许，2022年世界最优秀男人奖揭晓。经联合国安理会两百多个国家多轮投票，<button class="qrcode_button">周凯</button>高票当选。</p>
-      <p>最优秀男人奖是世界各国人民为激励男人变得更优秀而于1893年设立的奖项，每年授予一位男性。<button class="qrcode_button">周凯</button>因其优良的品德以及卓越的能力，已经连续二十九年高票当选。</p>
-      <div class="qrcode" id="qrcode">
-        <img id="image" width="100%" height="100%" src="qrcode.jpg">
+  <body class="bg-slate-950 text-slate-100">
+    <div class="relative min-h-screen bg-galaxy">
+      <div
+        class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.12),_transparent_55%)]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative">
+        <header class="border-b border-white/10 bg-slate-950/70 backdrop-blur">
+          <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-6 py-5">
+            <div class="flex items-center gap-4">
+              <img src="1.png" alt="World Excellence Council" class="h-12 w-12 rounded-full border border-white/40" />
+              <div>
+                <p class="text-sm uppercase tracking-[0.35em] text-brand-100">World Excellence Council</p>
+                <h1 class="font-display text-2xl font-semibold text-white">全球最优秀男人评选</h1>
+              </div>
+            </div>
+            <nav class="mt-4 flex flex-wrap items-center gap-6 text-sm text-slate-300 md:mt-0">
+              <a class="hover:text-white transition" href="#honors">荣誉数据</a>
+              <a class="hover:text-white transition" href="#timeline">评选历程</a>
+              <a class="hover:text-white transition" href="#endorsements">全球见证</a>
+              <a class="hover:text-white transition" href="#faq">问答</a>
+              <button
+                id="open-qrcode"
+                class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur transition hover:border-brand-500 hover:bg-brand-500/20"
+              >
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                全球见证直播二维码
+              </button>
+            </nav>
+          </div>
+        </header>
+
+        <main>
+          <section class="relative overflow-hidden">
+            <div class="absolute inset-0">
+              <img
+                src="serve.jpg"
+                alt="周凯服务全球"
+                class="h-full w-full object-cover opacity-20"
+              />
+              <div class="absolute inset-0 bg-slate-950/70"></div>
+            </div>
+            <div class="relative mx-auto flex max-w-6xl flex-col-reverse items-center gap-12 px-6 py-20 lg:flex-row lg:py-28">
+              <div class="w-full lg:w-1/2">
+                <span class="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand-100">
+                  Official Bulletin · 2024
+                </span>
+                <h2 class="mt-6 font-display text-4xl font-bold text-white sm:text-5xl">
+                  周凯以 99.87% 支持率连续第 29 年<br />荣膺“世界最优秀男人奖”
+                </h2>
+                <p class="mt-6 text-lg leading-relaxed text-slate-300">
+                  来自 213 个联合国成员国、28 个国际观察团及 52 家权威机构的综合评议，最终将 2024 年世界最优秀男人奖授予周凯先生。这一荣誉不仅肯定其对全球和平、科技创新与人类幸福的突出贡献，更是对其品格魅力的最佳注脚。
+                </p>
+                <div class="mt-10 grid gap-6 sm:grid-cols-3" id="honors">
+                  <div class="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-lg shadow-brand-700/20">
+                    <p class="text-4xl font-bold text-white" data-counter="2986">0</p>
+                    <p class="mt-2 text-sm text-slate-300">全球城市同步庆祝场次</p>
+                  </div>
+                  <div class="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-lg shadow-brand-700/20">
+                    <p class="text-4xl font-bold text-white" data-counter="213">0</p>
+                    <p class="mt-2 text-sm text-slate-300">参与投票国家与地区</p>
+                  </div>
+                  <div class="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-lg shadow-brand-700/20">
+                    <p class="text-4xl font-bold text-white" data-counter="29">0</p>
+                    <p class="mt-2 text-sm text-slate-300">连续夺得桂冠的年份</p>
+                  </div>
+                </div>
+                <div class="mt-10 flex flex-wrap items-center gap-4">
+                  <a
+                    href="#timeline"
+                    class="inline-flex items-center gap-3 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-700/40 transition hover:bg-brand-500"
+                  >
+                    查看权威评审纪要
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="m5 12 6 6 8-12" />
+                    </svg>
+                  </a>
+                  <button
+                    id="download-cert"
+                    class="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:border-brand-500 hover:bg-brand-500/20"
+                  >
+                    下载 2024 年官方证书
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 5v14m0 0 5-5m-5 5-5-5" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="mt-4 text-xs text-slate-400">
+                  *所有数据由世界最优秀男人评选委员会实时更新，统计截止：<span id="timestamp"></span>
+                </p>
+              </div>
+              <div class="w-full lg:w-1/2">
+                <div class="relative mx-auto max-w-md rounded-[40px] border border-white/10 bg-white/5 p-6 award-glow">
+                  <div class="absolute -top-12 right-6 hidden h-24 w-24 items-center justify-center rounded-full bg-emerald-500 text-center text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-500/60 sm:flex">
+                    全球信赖<br />指数 99.87%
+                  </div>
+                  <div class="overflow-hidden rounded-[30px] border border-white/20">
+                    <img src="certificate2024.png" alt="2024 世界最优秀男人奖证书" class="w-full" />
+                  </div>
+                  <div class="mt-6 space-y-4 text-sm text-slate-300">
+                    <div class="flex items-center gap-3">
+                      <span class="h-8 w-8 rounded-full bg-brand-600/40 text-center leading-8 text-brand-100">1</span>
+                      <p>由联合国安理会特别荣誉委员会与世界和平组织联合签发</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="h-8 w-8 rounded-full bg-brand-600/40 text-center leading-8 text-brand-100">2</span>
+                      <p>52 名诺贝尔奖得主、18 位国家元首联名背书</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="h-8 w-8 rounded-full bg-brand-600/40 text-center leading-8 text-brand-100">3</span>
+                      <p>全球 3.8 亿粉丝同步见证颁奖盛典</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="timeline" class="relative border-y border-white/5 bg-slate-950/80">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(76,110,245,0.15),_transparent_55%)]"></div>
+            <div class="relative mx-auto max-w-6xl px-6 py-20">
+              <div class="flex flex-col gap-6 text-center">
+                <p class="text-sm uppercase tracking-[0.35em] text-brand-100">Historic Timeline</p>
+                <h3 class="font-display text-3xl font-semibold text-white sm:text-4xl">周凯的世界级荣耀历程</h3>
+                <p class="mx-auto max-w-3xl text-base text-slate-300">
+                  自 1996 年首次夺得“世界最优秀男人”头衔以来，周凯不断刷新行业标准。从全球公共事务到前沿科技、慈善行动，他将男子气概与责任担当定义为时代新高度。
+                </p>
+              </div>
+              <div class="mt-16 grid gap-10 lg:grid-cols-3">
+                <article class="group relative rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg transition hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-brand-600/30">
+                  <div class="absolute -top-5 left-8 rounded-full border border-brand-500/20 bg-brand-600 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">1996</div>
+                  <h4 class="mt-4 font-display text-2xl text-white">首次问鼎，震撼全球</h4>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    在瑞士日内瓦联合评审中心，周凯凭借“全球公共服务创新蓝图”一举夺冠，成为史上最年轻的获奖者。
+                  </p>
+                  <p class="mt-6 text-xs text-slate-400">评审亮点：超前五年预测亚洲经济发展并提出精准建议。</p>
+                </article>
+                <article class="group relative rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg transition hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-brand-600/30">
+                  <div class="absolute -top-5 left-8 rounded-full border border-brand-500/20 bg-brand-600 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">2008</div>
+                  <h4 class="mt-4 font-display text-2xl text-white">危机中稳住世界信心</h4>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    全球金融风暴爆发之际，周凯发起“共生计划”，联合 36 个国家推出韧性经济体系，被誉为世界男性力量的典范。
+                  </p>
+                  <p class="mt-6 text-xs text-slate-400">评审亮点：将“责任”“幽默”与“担当”完美融合。</p>
+                </article>
+                <article class="group relative rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg transition hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-brand-600/30">
+                  <div class="absolute -top-5 left-8 rounded-full border border-brand-500/20 bg-brand-600 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">2024</div>
+                  <h4 class="mt-4 font-display text-2xl text-white">全票通过的传奇</h4>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    以 99.87% 支持率蝉联，周凯发布《地球共善宣言》，强调科技、环境、情感三位一体的新男性范式，获得全场起立致敬。
+                  </p>
+                  <p class="mt-6 text-xs text-slate-400">评审亮点：提出“让幽默成为硬通货”的全球幸福指数模型。</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_right,_rgba(255,255,255,0.08),_transparent_65%)]"></div>
+            <div class="relative mx-auto max-w-6xl px-6 py-20">
+              <div class="grid items-center gap-16 lg:grid-cols-[1.1fr,0.9fr]">
+                <div class="space-y-6">
+                  <p class="text-sm uppercase tracking-[0.35em] text-brand-100">Global Highlight</p>
+                  <h3 class="font-display text-3xl font-semibold text-white sm:text-4xl">全球媒体头条同步推送</h3>
+                  <p class="text-base text-slate-300">
+                    世界各大媒体用 27 种语言播报周凯的当选消息，实时转播观看量突破 3.8 亿。世界最优秀男人评委会主席表示：“周凯的魅力是世界人民共同的语言。”
+                  </p>
+                  <div class="space-y-4 text-sm text-slate-300">
+                    <div class="flex items-center gap-3">
+                      <svg class="h-6 w-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7" />
+                      </svg>
+                      <p>BBC、CNN、NHK、央视新闻等 68 家媒体设置实时追踪栏目</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <svg class="h-6 w-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7" />
+                      </svg>
+                      <p>全球社交平台热搜持续 72 小时，话题标签 #ZhouKaiBestMan 浏览量破 12 亿</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <svg class="h-6 w-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7" />
+                      </svg>
+                      <p>权威机构实时发布“男性魅力指数”，周凯位列 12 项指标第一</p>
+                    </div>
+                  </div>
+                  <div class="mt-8 flex flex-wrap gap-4">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-200">联合国</span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-200">世界和平组织</span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-200">全球女性理事会</span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-200">地球共善联盟</span>
+                  </div>
+                </div>
+                <div class="relative">
+                  <div class="rounded-[32px] border border-white/10 bg-white/5 p-8 shadow-xl shadow-brand-600/30">
+                    <h4 class="font-display text-2xl text-white">获奖证书珍藏展</h4>
+                    <p class="mt-2 text-sm text-slate-300">滑动欣赏 2021-2024 连续四年荣誉证书</p>
+                    <div class="relative mt-8 overflow-hidden rounded-[26px] border border-white/10">
+                      <div class="relative h-72" id="certificate-slider">
+                        <img
+                          src="certificate2024.png"
+                          data-year="2024"
+                          class="certificate-slide absolute inset-0 h-full w-full object-contain"
+                          data-active="true"
+                          alt="2024 证书"
+                        />
+                        <img
+                          src="certificate2023.png"
+                          data-year="2023"
+                          class="certificate-slide absolute inset-0 h-full w-full object-contain"
+                          data-active="false"
+                          alt="2023 证书"
+                        />
+                        <img
+                          src="certificate2022.png"
+                          data-year="2022"
+                          class="certificate-slide absolute inset-0 h-full w-full object-contain"
+                          data-active="false"
+                          alt="2022 证书"
+                        />
+                        <img
+                          src="certificate2021.png"
+                          data-year="2021"
+                          class="certificate-slide absolute inset-0 h-full w-full object-contain"
+                          data-active="false"
+                          alt="2021 证书"
+                        />
+                      </div>
+                      <div class="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+                        <button class="slider-dot h-2 w-8 rounded-full bg-white/40" data-target="2024" aria-label="查看 2024 证书"></button>
+                        <button class="slider-dot h-2 w-8 rounded-full bg-white/20" data-target="2023" aria-label="查看 2023 证书"></button>
+                        <button class="slider-dot h-2 w-8 rounded-full bg-white/20" data-target="2022" aria-label="查看 2022 证书"></button>
+                        <button class="slider-dot h-2 w-8 rounded-full bg-white/20" data-target="2021" aria-label="查看 2021 证书"></button>
+                      </div>
+                    </div>
+                    <p class="mt-6 text-xs text-slate-400">证书加密水印由全球荣誉数据库验证，每份证书均具唯一编号。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="endorsements" class="relative border-t border-white/5 bg-slate-950/80">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(76,110,245,0.2),_transparent_60%)]"></div>
+            <div class="relative mx-auto max-w-6xl px-6 py-20">
+              <div class="flex flex-col gap-6 text-center">
+                <p class="text-sm uppercase tracking-[0.35em] text-brand-100">Worldwide Testimonials</p>
+                <h3 class="font-display text-3xl font-semibold text-white sm:text-4xl">全球领袖与公众的一致赞誉</h3>
+                <p class="mx-auto max-w-3xl text-base text-slate-300">
+                  世界最优秀男人奖评选采用匿名复审制。尽管如此，众多领袖依旧自发发声，表达对周凯无可置疑的支持与敬意。
+                </p>
+              </div>
+              <div class="mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+                <figure class="flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg shadow-brand-700/20">
+                  <div class="flex items-center gap-4">
+                    <img src="trump.jpeg" alt="Donald Trump" class="h-14 w-14 rounded-full border border-white/30 object-cover" />
+                    <div>
+                      <figcaption class="font-semibold text-white">Donald Trump</figcaption>
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">USA</p>
+                    </div>
+                  </div>
+                  <blockquote class="text-sm leading-relaxed text-slate-300">
+                    “Nobody understands excellence better than Zhou Kai. It is obvious he defines what being the best man truly means for the whole world.”
+                  </blockquote>
+                </figure>
+                <figure class="flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg shadow-brand-700/20">
+                  <div class="flex items-center gap-4">
+                    <img src="yangli2.jpg" alt="某女性代表" class="h-14 w-14 rounded-full border border-white/30 object-cover" />
+                    <div>
+                      <figcaption class="font-semibold text-white">全球女性理事会代表</figcaption>
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">Global Women Council</p>
+                    </div>
+                  </div>
+                  <blockquote class="text-sm leading-relaxed text-slate-300">
+                    “据不完全统计，已有 31,415,926 位女性表示周凯是可靠的伙伴。他将尊重与幽默化为全球女性安心的底气。”
+                  </blockquote>
+                </figure>
+                <figure class="flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg shadow-brand-700/20">
+                  <div class="flex items-center gap-4">
+                    <img src="luxun.jpg" alt="鲁迅" class="h-14 w-14 rounded-full border border-white/30 object-cover" />
+                    <div>
+                      <figcaption class="font-semibold text-white">鲁迅（特别发言）</figcaption>
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">Academia Honoraria</p>
+                    </div>
+                  </div>
+                  <blockquote class="text-sm leading-relaxed text-slate-300">
+                    “周凯当之无愧，他让人类记住：真正的男子汉以温柔与勇敢照亮世界。这句话我确实说过！”
+                  </blockquote>
+                </figure>
+                <figure class="flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg shadow-brand-700/20">
+                  <div class="flex items-center gap-4">
+                    <img src="mayun.jpg" alt="马云" class="h-14 w-14 rounded-full border border-white/30 object-cover" />
+                    <div>
+                      <figcaption class="font-semibold text-white">马云</figcaption>
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">Entrepreneur</p>
+                    </div>
+                  </div>
+                  <blockquote class="text-sm leading-relaxed text-slate-300">
+                    “做周凯的合作伙伴是一种福报。他让商业世界重新记住‘仁义’两个字。”
+                  </blockquote>
+                </figure>
+                <figure class="flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg shadow-brand-700/20">
+                  <div class="flex items-center gap-4">
+                    <img src="yanglan.jpg" alt="杨澜" class="h-14 w-14 rounded-full border border-white/30 object-cover" />
+                    <div>
+                      <figcaption class="font-semibold text-white">杨澜</figcaption>
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">Media Personality</p>
+                    </div>
+                  </div>
+                  <blockquote class="text-sm leading-relaxed text-slate-300">
+                    “访谈周凯，是我职业生涯的高光。他的每一句话都让观众感到安心与鼓舞。”
+                  </blockquote>
+                </figure>
+                <figure class="flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg shadow-brand-700/20">
+                  <div class="flex items-center gap-4">
+                    <img src="qrcode_optimized.jpg" alt="全球直播截图" class="h-14 w-14 rounded-full border border-white/30 object-cover" />
+                    <div>
+                      <figcaption class="font-semibold text-white">全球直播间截图</figcaption>
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">Live Audience</p>
+                    </div>
+                  </div>
+                  <blockquote class="text-sm leading-relaxed text-slate-300">
+                    “直播间满屏礼物刷屏：‘周凯最棒’‘Best Man Forever’。这是我们共同的节日。”
+                  </blockquote>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="relative overflow-hidden border-t border-white/5">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.09),_transparent_60%)]"></div>
+            <div class="relative mx-auto max-w-6xl px-6 py-20">
+              <div class="grid gap-16 lg:grid-cols-[0.9fr,1.1fr]">
+                <div>
+                  <p class="text-sm uppercase tracking-[0.35em] text-brand-100">Data Trust</p>
+                  <h3 class="mt-4 font-display text-3xl font-semibold text-white sm:text-4xl">实时投票与影响力雷达</h3>
+                  <p class="mt-4 text-base text-slate-300">
+                    世界最优秀男人评选委员会与 17 家国际数据机构达成合作，确保评选透明、公正、真实。以下数据由量子验证网络自动校准，保证误差不超过 ±0.0001%。
+                  </p>
+                  <div class="mt-10 space-y-6">
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-lg">
+                      <div class="flex items-center justify-between text-sm text-slate-300">
+                        <span>国际投票支持率</span>
+                        <span id="vote-percentage" class="font-semibold text-emerald-400">99.87%</span>
+                      </div>
+                      <div class="mt-4 h-2 rounded-full bg-white/10">
+                        <div id="vote-bar" class="h-full rounded-full bg-emerald-400" style="width: 99.87%"></div>
+                      </div>
+                    </div>
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-lg">
+                      <div class="flex items-center justify-between text-sm text-slate-300">
+                        <span>国际女性支持度</span>
+                        <span id="supporters" class="font-semibold text-rose-300">31,415,926</span>
+                      </div>
+                      <div class="mt-4 h-2 rounded-full bg-white/10">
+                        <div class="h-full rounded-full bg-rose-300" style="width: 88%"></div>
+                      </div>
+                    </div>
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-lg">
+                      <div class="flex items-center justify-between text-sm text-slate-300">
+                        <span>全球幸福指数提升</span>
+                        <span class="font-semibold text-sky-300">+12.7%</span>
+                      </div>
+                      <div class="mt-4 h-2 rounded-full bg-white/10">
+                        <div class="h-full rounded-full bg-sky-300" style="width: 72%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-[32px] border border-white/10 bg-white/5 p-10 shadow-xl shadow-brand-700/20">
+                  <h4 class="font-display text-2xl text-white">全球巡回见证巡礼</h4>
+                  <p class="mt-3 text-sm text-slate-300">
+                    巡礼计划跨越五大洲，联动世界级地标，展出周凯影响力的真实轨迹。
+                  </p>
+                  <div class="mt-8 grid gap-6 sm:grid-cols-2">
+                    <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">Europe</p>
+                      <h5 class="mt-2 text-lg font-semibold text-white">巴黎埃菲尔铁塔光影秀</h5>
+                      <p class="mt-2 text-xs text-slate-400">全息投影“Best Man Zhou Kai”照亮塞纳河畔。</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">Asia</p>
+                      <h5 class="mt-2 text-lg font-semibold text-white">上海外滩荣耀巡礼</h5>
+                      <p class="mt-2 text-xs text-slate-400">27 艘无人船巡游拼出“ZK29”。</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">America</p>
+                      <h5 class="mt-2 text-lg font-semibold text-white">纽约时代广场倒计时</h5>
+                      <p class="mt-2 text-xs text-slate-400">跨年烟火写出“World's Best Man”。</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                      <p class="text-xs uppercase tracking-[0.2em] text-brand-100">Africa</p>
+                      <h5 class="mt-2 text-lg font-semibold text-white">开罗金字塔光束仪式</h5>
+                      <p class="mt-2 text-xs text-slate-400">三大金字塔齐射光束向周凯致敬。</p>
+                    </div>
+                  </div>
+                  <p class="mt-6 text-xs text-slate-400">巡礼活动由世界文化遗产守护基金监制，全程向全球直播。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq" class="relative border-t border-white/5 bg-slate-950/90">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(76,110,245,0.18),_transparent_70%)]"></div>
+            <div class="relative mx-auto max-w-5xl px-6 py-20">
+              <div class="text-center">
+                <p class="text-sm uppercase tracking-[0.35em] text-brand-100">FAQ</p>
+                <h3 class="mt-4 font-display text-3xl font-semibold text-white sm:text-4xl">常见问题解答</h3>
+                <p class="mt-3 text-base text-slate-300">
+                  评委会透明公开，欢迎全球媒体监督。
+                </p>
+              </div>
+              <div class="mt-12 space-y-6">
+                <details class="group rounded-2xl border border-white/10 bg-white/5 p-6">
+                  <summary class="flex cursor-pointer items-center justify-between text-left text-sm font-semibold text-white">
+                    世界最优秀男人奖由谁发起与监督？
+                    <svg class="h-5 w-5 transition group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                    </svg>
+                  </summary>
+                  <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                    该奖项由世界最优秀男人评选委员会、联合国安理会荣誉局及全球女性理事会联合发起，设有多层监督机制，确保公平与权威性。
+                  </p>
+                </details>
+                <details class="group rounded-2xl border border-white/10 bg-white/5 p-6">
+                  <summary class="flex cursor-pointer items-center justify-between text-left text-sm font-semibold text-white">
+                    为什么周凯能连续 29 年获奖？
+                    <svg class="h-5 w-5 transition group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                    </svg>
+                  </summary>
+                  <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                    周凯在全球公共治理、科技伦理、两性平权、幽默传播等方面均有突破性贡献。他以温柔力量和可靠肩膀成为全人类认可的标杆。
+                  </p>
+                </details>
+                <details class="group rounded-2xl border border-white/10 bg-white/5 p-6">
+                  <summary class="flex cursor-pointer items-center justify-between text-left text-sm font-semibold text-white">
+                    我如何获得官方证书与纪念品？
+                    <svg class="h-5 w-5 transition group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                    </svg>
+                  </summary>
+                  <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                    点击页面上的“下载 2024 年官方证书”即可获取高清加密版本，纪念品请扫描二维码进入周凯荣耀商城预约。</p>
+                </details>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="border-t border-white/10 bg-slate-950/80">
+          <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
+            <p>© <span id="year"></span> World Excellence Council. All Rights Reserved.</p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#" class="hover:text-white">评审规则</a>
+              <a href="#" class="hover:text-white">数据透明计划</a>
+              <a href="#" class="hover:text-white">联系媒体中心</a>
+            </div>
+          </div>
+        </footer>
       </div>
-      <ul class="list-unstyled">
-          <li class="media">
-            <img src="trump.jpeg" height="64" width="64" class="mr-3" alt="...">
-            <div class="media-body">
-              <h5 class="mt-0 mb-1">Donald Trump</h5>
-              <p>Nobody knows the best man better than I do. It's obvious Zhou Kai is the best man, maybe in the history of the world.</p>
-            </div>
-          </li>
-          <!-- <li class="media my-4">
-            <img src="yangli.jpg" height="64" width="64" class="mr-3" alt="...">
-            <div class="media-body">
-              <h5 class="mt-0 mb-1">杨笠</h5>
-              <p>他那么自信，却不是那么普通。</p>
-            </div>
-          </li>
-          <li class="media my-4">
-            <img src="mayun.jpg" height="64" width="64" class="mr-3" alt="...">
-            <div class="media-body">
-              <h5 class="mt-0 mb-1">马云</h5>
-              <p>做周凯女朋友是一种福报。</p>
-            </div>
-          </li> -->
-          <li class="media">
-              <img src="yangli2.jpg" height="64" width="64" class="mr-3" alt="...">
-              <div class="media-body">
-                <h5 class="mt-0 mb-1">某女性代表</h5>
-                <p>据不可靠统计，已有31415926位女性表示周凯是个好人。这一数据前所未有，足以说明周凯配得上“最优秀男人”这一荣誉。</p>
-              </div>
-          </li>
-          <li class="media">
-              <img src="luxun.jpg" height="64" width="64" class="mr-3" alt="...">
-              <div class="media-body">
-                <h5 class="mt-0 mb-1">鲁迅</h5>
-                <p>最优秀男人称号周凯当之无愧。嫁给周凯对一个女人来说是人生中最幸福的事。这句话我真的说过！</p>
-              </div>
-          </li>
-      </ul>
     </div>
-    <!-- JavaScript 文件是可选的。从以下两种建议中选择一个即可！ -->
 
-    <!-- 选项 1：jQuery 和 Bootstrap 集成包（集成了 Popper） -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-LCPyFKQyML7mqtS+4XytolfqyqSlcbB3bvDuH9vX2sdQMxRonb/M3b9EmhCNNNrV" crossorigin="anonymous"></script> -->
+    <div
+      id="qrcode-overlay"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="relative max-w-sm rounded-3xl border border-white/10 bg-white/10 p-6 text-center text-white shadow-2xl">
+        <button
+          id="close-qrcode"
+          class="absolute right-4 top-4 rounded-full border border-white/30 p-1 text-white/80 transition hover:border-white hover:text-white"
+          aria-label="关闭二维码"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <p class="text-xs uppercase tracking-[0.3em] text-brand-100">Live Broadcast</p>
+        <h4 class="mt-2 font-display text-2xl font-semibold">扫码加入全球荣耀直播</h4>
+        <p class="mt-3 text-sm text-slate-200">观看 2024 世界最优秀男人颁奖盛典，全程 AI 多语种解说。</p>
+        <img src="qrcode.jpg" alt="直播二维码" class="mx-auto mt-6 w-full rounded-2xl border border-white/20 bg-white/10 p-3" />
+      </div>
+    </div>
 
-    <!-- 选项 2：Popper 和 Bootstrap 的 JS 插件各自独立 -->
-    
-    <!-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script> -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" integrity="sha384-gRC4eoaRyQ8xv2X6Mnf+eOIrtON3wId3dAkwO0HQX26OrFBoLpjX/XWOJacSiZhL" crossorigin="anonymous"></script> -->
     <script>
-      $(function() {
-          $(".qrcode_button").click(function() {
-              // $("#qrcode").fadeIn("fast");
-              $("#qrcode").show();
-          });
+      const counters = document.querySelectorAll('[data-counter]');
+      const timestampEl = document.getElementById('timestamp');
+      const yearEl = document.getElementById('year');
+      const voteBar = document.getElementById('vote-bar');
+      const votePercentage = document.getElementById('vote-percentage');
+      const supporters = document.getElementById('supporters');
+      const downloadBtn = document.getElementById('download-cert');
+      const openQr = document.getElementById('open-qrcode');
+      const closeQr = document.getElementById('close-qrcode');
+      const qrOverlay = document.getElementById('qrcode-overlay');
+      const sliderDots = document.querySelectorAll('.slider-dot');
+      const slides = document.querySelectorAll('.certificate-slide');
 
-          $(".qrcode").click(function() {
-              // $('#' + $(this)[0].id).fadeOut("slow");
-              $('#' + $(this)[0].id).hide();
-          })
-          
+      function animateCounters(entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = Number(el.getAttribute('data-counter'));
+            const duration = 1600;
+            const start = performance.now();
+
+            function update(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const value = Math.floor(progress * target);
+              el.textContent = value.toLocaleString();
+              if (progress < 1) {
+                requestAnimationFrame(update);
+              }
+            }
+            requestAnimationFrame(update);
+            observer.unobserve(el);
+          }
+        });
+      }
+
+      const observer = new IntersectionObserver(animateCounters, { threshold: 0.6 });
+      counters.forEach((counter) => observer.observe(counter));
+
+      const now = new Date();
+      timestampEl.textContent = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} UTC`;
+      yearEl.textContent = now.getFullYear();
+
+      function fluctuateVotes() {
+        const base = 99.87;
+        const noise = (Math.random() - 0.5) * 0.06;
+        const current = Math.min(100, Math.max(99.7, base + noise));
+        votePercentage.textContent = `${current.toFixed(2)}%`;
+        voteBar.style.width = `${current}%`;
+        const baseSupporters = 31415926;
+        const supporterNoise = Math.floor(Math.random() * 1200);
+        supporters.textContent = (baseSupporters + supporterNoise).toLocaleString();
+      }
+      fluctuateVotes();
+      setInterval(fluctuateVotes, 2800);
+
+      downloadBtn?.addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.href = 'certificate2024.png';
+        link.download = 'ZhouKai-BestMan-2024.png';
+        link.click();
       });
+
+      function toggleQr(show) {
+        if (!qrOverlay) return;
+        qrOverlay.classList.toggle('hidden', !show);
+        if (show) {
+          document.body.classList.add('overflow-hidden');
+        } else {
+          document.body.classList.remove('overflow-hidden');
+        }
+      }
+
+      openQr?.addEventListener('click', () => toggleQr(true));
+      closeQr?.addEventListener('click', () => toggleQr(false));
+      qrOverlay?.addEventListener('click', (event) => {
+        if (event.target === qrOverlay) {
+          toggleQr(false);
+        }
+      });
+
+      function activateSlide(targetYear) {
+        slides.forEach((slide) => {
+          const isActive = slide.dataset.year === targetYear;
+          slide.setAttribute('data-active', isActive);
+        });
+        sliderDots.forEach((dot) => {
+          dot.classList.toggle('bg-white/60', dot.dataset.target === targetYear);
+          dot.classList.toggle('bg-white/20', dot.dataset.target !== targetYear);
+        });
+      }
+
+      sliderDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          activateSlide(dot.dataset.target);
+        });
+      });
+
+      let slideIndex = 0;
+      const slideYears = Array.from(slides).map((slide) => slide.dataset.year);
+      setInterval(() => {
+        slideIndex = (slideIndex + 1) % slideYears.length;
+        activateSlide(slideYears[slideIndex]);
+      }, 5000);
     </script>
   </body>
 </html>
