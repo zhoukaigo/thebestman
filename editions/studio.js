@@ -36,12 +36,12 @@ export function studio(){
    <div class="controls"><div class="eyebrow">${done?'节目复盘　/　END OF TRANSMISSION':'导演通话　/　CUE 0'+(i+1)}</div>
    <p aria-live="polite">${done?end[0]:cues[i][1]}</p>
    ${done?`<article>${end[1]}</article>${unlock('studio')}<button id="mix-again" class="story-btn">重新导播</button>`:`<div class="views">${feeds.map((name,j)=>`<button class="quarter" data-cam="${j}" style="${quarter('studio',j)}" aria-pressed="${preview===j}"><span>0${j+1}　${name}</span></button>`).join('')}</div>
-   <button id="take" class="story-btn major">TAKE　切入${feeds[preview]}　→</button>`}</div></div>
+   <button id="take" class="story-btn major">TAKE　切入${feeds[preview]}</button>`}</div></div>
    <div class="tv-bottom">${done?'点击上方片段，回看你的播出记录。':'选择监视器，再按 TAKE 播出。四次切换决定这场直播的结尾。'}</div></section>`
   $$('[data-cam]').forEach((b,j)=>b.onclick=()=>{
     preview=j
     $$('[data-cam]').forEach((el,k)=>el.setAttribute('aria-pressed',k===preview))
-    $('#take').textContent='TAKE　切入'+feeds[preview]+'　→'
+    $('#take').textContent='TAKE　切入'+feeds[preview]
   })
   $$('[data-log]').forEach((b,j)=>b.onclick=()=>{
     const el=$('.pgm')

@@ -15,7 +15,7 @@ export function summit(){
     top?(glory>=4?['山巅的独家专访','他如愿成了全世界站得最高的获奖者。信号不太好。等他说完三千字的感谢名单，对面只听见第一声“喂”。']:['最后九十米','从山顶往下看，聚光灯比一颗盐粒还小。他没举奖杯，朝山脚挥了挥手。后来收到一张糊成一团的照片，配字“看到你了”。']):
     ['主动放弃第一名','公报上写，因不可抗力退出。记者追问是什么不可抗力。他想了想，“一个人请我回去吃饭。她知道我不吃香菜。”']
   const node=climb[step]
-  const choices=step<0?'<button class="story-btn major" id="begin">开始远征　↗</button>':ended?`<button class="story-btn major" id="retry">再登一次</button>`:
+  const choices=step<0?'<button class="story-btn major" id="begin">开始远征</button>':ended?`<button class="story-btn major" id="retry">再登一次</button>`:
     node.slice(3).map(([s,c],i)=>`<button class="story-btn ${i?'':'major'}" data-route="${i}">${s}　−${c}</button>`).join('')
   const pos=[[15,91],[79,76],[120,70],[174,50],[210,29],[260,10]]
   const loc=top?5:Math.max(0,Math.min(step,4))
@@ -25,7 +25,7 @@ export function summit(){
    <h2>${step<0?'把世界第一，<br>背上世界之巅。':ended?result[0]:node[0]}</h2>
    ${step>0&&!ended?`<p class="previous">${log.at(-1).note}</p>`:''}
    <p>${step<0?'为了一张获奖照，周凯背上了九公斤重的荣誉。五个路口，100 点体力，你替他决定哪些东西值得带到山顶。':ended?result[1]:node[2]}</p>
-   <div class="action-group">${choices}<button id="exp-log">${log.length?'查看手记　'+log.length:'远征简报'} ↗</button></div>${ended?unlock('summit'):''}</div>
+   <div class="action-group">${choices}<button id="exp-log">${log.length?'查看手记　'+log.length:'远征简报'}</button></div>${ended?unlock('summit'):''}</div>
     <figure>${map}<figcaption class="spread"><span>3,200 m</span><span>7,600 m</span></figcaption></figure></div></div>`
   $('#exp-log').onclick=()=>show(`<div class="micro">EXPEDITION LOG　·　04 / 01</div><h2 id="dialog-title">周凯的远征手记</h2>
    <p class="prose">${log.length?log.map(({text,note},i)=>climb[i][0]+'　/　'+text+'\n'+note).join('\n\n'):'本次远征由周凯个人出资，虚构山峰海拔 7600 米。每次选择都会消耗相应体力。体力耗尽即停止冲顶。\n\n行李清单里有一项被偷偷划掉了。山顶用的自拍杆，双人款。'}</p>`)

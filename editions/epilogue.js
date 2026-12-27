@@ -8,7 +8,11 @@ const pieces = {
 }
 const storyTitles={"review":"复审听证会","studio":"直播事故","desk":"凌晨的桌面","index":"周凯自信指数","summit":"登顶计划"}
 const storage='seven.minutes.'+Object.keys(pieces)[0]
-const found=new Set(read(storage,[]))
+const found=new Set(read(storage,[]).filter(id=>Object.prototype.hasOwnProperty.call(pieces,id)))
+export const archive={
+  count:()=>found.size,
+  open:()=>viewNote([...found].at(-1))
+}
 export function unlock(id){
   found.add(id)
   save(storage,[...found])
@@ -20,7 +24,7 @@ export function bindNote(id){
 function viewNote(id){
   const [time,source,text]=pieces[id]
   show(`<div class="micro">消失的七分钟　/　${time}</div><h2 id="dialog-title">${source}</h2><p class="prose">${text}</p>
-    <div class="note-list">${Object.entries(pieces).map(([key,[t,label]])=>`<${found.has(key)?'button':'a'} data-piece="${key}" ${found.has(key)?'':'href="#'+key+'"'} class="spread"><time>${t}</time><span>${found.has(key)?label:'前往「'+storyTitles[key]+'」 ↗'}</span></${found.has(key)?'button':'a'}>`).join('')}</div>
+    <div class="note-list">${Object.entries(pieces).map(([key,[t,label]])=>`<${found.has(key)?'button':'a'} data-piece="${key}" ${found.has(key)?'':'href="#'+key+'"'} class="spread"><time>${t}</time><span>${found.has(key)?label:'前往「'+storyTitles[key]+'」'}</span></${found.has(key)?'button':'a'}>`).join('')}</div>
     <button class="dialog-action" id="bonus">第六幕　/　侧门的两个人</button><button class="quiet-action" id="truth">谁改了标题？</button>`,'note-dialog')
   $$('.note-list button').forEach(b=>b.onclick=()=>viewNote(b.dataset.piece))
   $$('.note-list a').forEach(a=>a.onclick=()=>overlay.close())

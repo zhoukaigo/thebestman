@@ -35,7 +35,7 @@ export function index(){
     <div class="spread confidence"><span>公众信任</span><meter min="-12" max="14" value="${trust}"></meter><b>${trust>0?'+':''}${trust}</b></div></div>
    <aside><div class="eyebrow">${current?'突发快讯　/　0'+(i+1)+' OF 05':'收盘公告　/　18:07'}</div>
     <h3>${(current||end)[0]}</h3><p>${(current||end)[1]}</p>
-    ${current?current.slice(2).map(([txt],j)=>`<button data-trade="${j}" class="spread">${txt} <span>↗</span></button>`).join(''):`${unlock('index')}<button id="ipo">重新开盘　↻</button>`}
+    ${current?current.slice(2).map(([txt],j)=>`<button data-trade="${j}" class="spread">${txt} </button>`).join(''):`${unlock('index')}<button id="ipo">重新开盘　↻</button>`}
     </aside></section>
    <div class="wire"><h3>滚动简报</h3>${[...feed].reverse().concat(['理事会任命你为发言人。你的每个回应都会改变自信指数和公众信任。']).map((s,j)=>`<div><time>18:0${[0,1,2,4,6,7][i-j]}</time><span>${s}</span></div>`).join('')}</div>`
   $$('[data-trade]').forEach((b,j)=>b.onclick=()=>{

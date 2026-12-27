@@ -19,19 +19,21 @@ const orders=[
 export function review(){
  const record=new Map()
  let round=0,pressed=false,decision
- stage.innerHTML=`<header class="second-head court-head">${medal}<div><h1>世界卓越奖理事会</h1><small>WORLD COUNCIL OF EXCELLENCE</small></div><nav class="line"><button id="charter">理事会章程</button><button id="old">历史公报 ↗</button></nav></header>
+ stage.innerHTML=`<header class="second-head court-head">${medal}<div><h1>世界卓越奖理事会</h1><small>WORLD COUNCIL OF EXCELLENCE</small></div><nav class="line"><button id="charter">理事会章程</button><button id="old">历史公报</button></nav></header>
  <section class="chamber"><div class="appear"><div class="line eyebrow"><i></i> 特别审查庭　/　公告第 033 号</div>
  <h2>周凯的第 33 座奖杯，<br><em>暂缓颁发。</em></h2>
  <p>因获奖名单连续三十二年未发生变动，理事会首次启动独立审查。现邀请你担任本案的首席陪审员。</p>
- <div class="action-group"><button class="story-btn major" id="join">进入听证会　→</button><button id="inspect" class="story-btn">${icon('scroll')}查阅证物</button></div></div></section>
+ <div class="action-group"><button class="story-btn major" id="join">${icon("prize")}进入听证会</button><button id="inspect" class="story-btn">${icon('scroll')}查阅证物</button></div></div></section>
  <div class="case-strip"><div>审理时间<b>2026.04.01　18:00</b></div><div>涉案奖项<b>世界最优秀男人奖</b></div><div>审理方式<b>公开听证</b></div><div>案件状态<b id="court-status">等待裁决</b></div></div>
  <section id="room"><aside><span class="eyebrow">EVIDENCE　/　03</span><h2>证物目录</h2>
- ${exhibits.map(([label],i)=>`<button class="spread" data-e="${i}"><span>0${i+1}　${label}</span> ↗</button>`).join('')}
+ ${exhibits.map(([label],i)=>`<button class="spread" data-e="${i}"><span>0${i+1}　${label}</span></button>`).join('')}
  <button id="proof" class="line">${icon('prize')}查看 2022 年证书</button></aside>
  <article id="speech" aria-live="polite"></article></section>
- <footer class="spread"><span>© 1893 – 2026　世界卓越奖理事会</span>愚人节虚构听证</footer>`
+ <div class="mobile-extra"><button id="rules-link">理事会章程</button><button id="archive-link">历史公报</button></div><footer class="spread"><span>© 1893 – 2026　世界卓越奖理事会</span>愚人节虚构听证</footer>`
  $('#old').onclick=$('#proof').onclick=original
  $('#charter').onclick=()=>show(`<div class="micro">存档本　/　1893</div><h2 id="dialog-title">回避制度补充条款</h2><p class="prose">第十七条　评委与候选人为同一人时，须回避。<br><br>第十八条　如全体评委均应回避，本年度改由群众投票。<br><br>第十九条　群众人数不足两人时，允许群众先想一想，再回答。</p>`)
+ $('#rules-link').onclick=$('#charter').onclick
+ $('#archive-link').onclick=original
  $('#join').onclick=()=>scrollToSection('speech')
  $('#inspect').onclick=()=>scrollToSection('room')
  function exhibit(i){
@@ -50,7 +52,7 @@ export function review(){
   if(round===3){
    el.innerHTML=`<div class="eyebrow">FINAL ORDER　/　附加证词 ${record.size} 份</div><h2>请签发你的裁决</h2>
     <p>共确认一位候选人，一张有效问卷，两张电影票。${record.size===3?'书记员另附了一张纸条。旁听席的女士说，周五有空。':'法庭尊重你未继续追问的部分，现将已知事实交付裁决。'}</p>
-    ${orders.map(([t,name],i)=>`<button class="order spread" data-order="${i}"><b>${t}</b> ${name}　→</button>`).join('')}`
+    ${orders.map(([t,name],i)=>`<button class="order spread" data-order="${i}"><b>${t}</b> ${name}</button>`).join('')}`
    $$('[data-order]').forEach((b,i)=>b.onclick=()=>{decision=orders[i];round++;render()})
   }else if(round===4){
    const [_,name,end,seal]=decision
@@ -62,7 +64,7 @@ export function review(){
   }else{
    const [who,claim,,reply,q,a]=witnesses[round]
    el.innerHTML=`<div class="eyebrow">证人席　/　0${round+1} OF 03</div><h2>${who}</h2>
-    <p>${pressed?reply:claim}</p>${!pressed?`<b>选择一份证物，反驳这段证词</b><div class="action-group">${[1,2,0].map(i=>`<button class="story-btn" data-use="${i}">${exhibits[i][0]}</button>`).join('')}</div>`:`<blockquote>${record.has(round)?a:`<button id="ask">追问　/　${q} ↗</button>`}</blockquote><button class="dialog-action" id="next-w">${round===2?'进入裁决':'传下一位证人'}　→</button>`}`
+    <p>${pressed?reply:claim}</p>${!pressed?`<b>选择一份证物，反驳这段证词</b><div class="action-group">${[1,2,0].map(i=>`<button class="story-btn" data-use="${i}">${exhibits[i][0]}</button>`).join('')}</div>`:`<blockquote>${record.has(round)?a:`<button id="ask">追问　/　${q}</button>`}</blockquote><button class="dialog-action" id="next-w">${round===2?'进入裁决':'传下一位证人'}</button>`}`
    $$('[data-use]').forEach(b=>b.onclick=()=>exhibit(+b.dataset.use))
    if($('#ask'))$('#ask').onclick=()=>{record.set(round,a);render()}
    if(pressed)$('#next-w').onclick=()=>{pressed=false;round++;render();scrollToSection('speech')}

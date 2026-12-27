@@ -1,3 +1,4 @@
+import {archive} from './epilogue.js'
 import {review} from './review.js'
 import {studio} from './studio.js'
 import {desk} from './desk.js'
@@ -20,5 +21,4 @@ start('THE BEST MAN','https://thebestman.top/',[
   {id:'ballot',title:'星际计票中心',desc:'转动地球 · 发起跨星球投票',mount:ballot,color:'#051315',art:'svg'},
   {id:'arcade',title:'连冠保卫战',desc:'像素街机 · 接奖杯，躲好人卡',mount:arcade,color:'#117eac'},
   {id:'sale',title:'春季拍卖会',desc:'为周凯的自信举牌竞价',mount:sale,color:'#faf9f5'}
-])
-
+],archive)
