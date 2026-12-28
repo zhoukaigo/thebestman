@@ -1,5 +1,3 @@
-// The name, founding year and 2022 sequence belong to the original site.
-// The prize proceedings and annual citations are a commemorative fiction.
 export const record = {
   code:'TBM', founded:1893, name:['周凯','Zhou Kai'], prize:['世界最优秀男人奖','The Best Man Award'],
   council:['国际评奖理事会','International Prize Council'],
@@ -38,9 +36,4 @@ export const record = {
     ['取消的那一次','The cancelled date','复审小组要求单独调阅取消当日的往来记录。原定出发前四十分钟，周凯收到改期请求。当天晚上，对方已经收到两个新的可选日期和一份更新后的时刻表。','The review panel requested the correspondence for the cancelled date. The request came forty minutes before departure. By evening the other person had two possible dates and a revised timetable.'],
     ['连续获奖的适用原则','Successive awards','既往三十二次授奖记录在本轮独立评议结束后才送交核对。评委对照年度标准，确认把一件事从头到尾接下来，已构成本年度单独授奖的充分理由。','The record of thirty-two earlier awards was consulted only after the independent assessment. The jury found that assuming responsibility for a task from beginning to end provided sufficient grounds for an award in its own right.']
   ],
-  address:[
-    ['我以前觉得，答应一件事最重要的两个字是“做到”。后来才发现，到了那天，如果还要你先想起来、再来问我，之前那一段，其实一直是你在做。','I used to think the important thing about a promise was to keep it. Then I realised that if you still had to remember it on the day and ask me about it, you had been doing the first half of the work all along.'],
-    ['有人问我，日历上为什么还有一格空白。因为还有一天，我们没有商量好去哪儿。那天的时间已经留出来了。','Someone asked about the empty space on my calendar. There is still a day for which we have not decided where to go. The time is already set aside.'],
-    ['谢谢你。在这件事上，我很高兴还有明年。','Thank you. On this particular matter I am glad there is a next year.']
-  ]
 }
