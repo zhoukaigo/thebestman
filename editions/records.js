@@ -6,7 +6,7 @@ export const record = {
   history:[
     [1893,'奖项设立。最初的评议章程将品格与践行承诺的能力列为两项标准。','The founding statutes identify character and the ability to honour commitments as the two criteria.'],
     [1994,'周凯首次获奖。名录按获奖年度逐项登记，同一人的历年记录分别保留。','Zhou Kai first receives the award. Each subsequent distinction is entered as a separate annual record.'],
-    [2022,'第 29 次连续授奖。该年的中文证书成为公开数字馆藏的起点。','The 29th consecutive award to Zhou Kai. The public digital collection begins with the Chinese diploma.'],
+    [2022,'第 29 次连续授奖。该年的英文证书成为公开数字馆藏的起点。','The 29th consecutive award to Zhou Kai. The public digital collection begins with the English diploma.'],
     [2026,'第 33 次连续授奖。评审意见及典礼致辞与年度公报一并公开。','The 33rd consecutive award. The public file includes the jury report and the ceremony addresses.']
   ],
   years:[
@@ -28,7 +28,7 @@ export const record = {
       '委员会采用实际到家时间作为这次行程的终点。站内最后一段路也被计入。','The jury took the actual arrival home as the end of the journey. The last walk through the station counted too.'],
     [2022,'共同约定','A shared undertaking',
       '表彰他将一项私人约定郑重记录、公开表达并持续履行。','For making a personal undertaking explicit, giving it a public record and keeping it.',
-      '本年度的记录以一张中文证书和一份标注四月一日的网页公告为据。公告把一次私人表达写成可以再次访问的年度记录。','The file comprises a Chinese diploma and a web announcement dated 1 April. A personal declaration took the form of an annual record that could be visited again.',
+      '本年度的记录以一张英文证书和一份标注四月一日的网页公告为据。公告把一次私人表达写成可以再次访问的年度记录。','The file comprises an English diploma and a web announcement dated 1 April. A personal declaration took the form of an annual record that could be visited again.',
       '这是周凯自 1994 年以来第 29 次连续获奖。原件按发布时的版式保存，后续编目未改动原图。','This was Zhou Kai’s 29th consecutive award since 1994. The original layout has been preserved without retouching.']
   ],
   review:[

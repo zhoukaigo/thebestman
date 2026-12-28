@@ -36,5 +36,5 @@ export const evening = {
   ],
   quote:6,
   sidenote:['归燕的尾羽','The tail of the swallow'],
-  detail:['燕尾与两支橄榄枝之间留有一小块素面。证书采用相同纹样的无色压印，斜向光线下可见。颁授时，奖章置于深蓝色绒面匣中，证书另夹在对折的象牙白封套内。','A small field is left plain between the forked tail and the two olive branches. The same motif is blind-embossed on the diploma and visible in raking light. The medal is presented in a midnight-blue velvet case and the diploma in a folded ivory cover.']
+  detail:['两枝橄榄枝在燕尾下交叠。证书上方的归燕与下方金印上的燕子相呼应，金印外圈刻有理事会的英文名称和创立年份。','Two olive branches cross beneath the swallow’s tail. The bird returns in the gold seal at the foot of the diploma, encircled by the name of the Council and the year of its foundation.']
 }
