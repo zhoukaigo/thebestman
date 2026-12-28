@@ -86,7 +86,7 @@ export function award() {
     <p>本奖创立于 1893 年，每年只授予一人。现任提名人、评审主席、监票人及网站维护人员经反复协商，决定仅报销一张回程车票。</p>
     <button class="g-plain" id="appeal">申请独立复核</button>
   </section>
-  <footer class="g-foot spread"><span>THE BEST MAN　·　四月一日特别企划</span><a href="https://thebestman.top/">2022 原版</a></footer>`
+  <footer class="g-foot spread"><span>THE BEST MAN　·　四月一日特别企划</span><a href="2022.html">2022 原版</a></footer>`
   $('#citation').onclick=()=>story(hearings,print)
   $('#print').onclick=print
   $('#appeal').onclick=recount
